@@ -18,12 +18,16 @@ public class SqliteManager extends SQLiteOpenHelper {
         // Cuando cambiamso de versión de BBDD, modificar la base de datos sin borrar los datos.
         // Actualizar la BBDD cuando la versión es menor. Se comprueba la versión actual con las que necesitan actualización.
         // oldVersion la que se tiene en local, y new con la que trabaja la app
-        if (oldVersion < 2) {
+        /* if (oldVersion < 2) {
             // Actualizaciones de forma incremental. Aquí se pone como se actualiza
         }
         if (oldVersion < 3) {
 
-        }
+        }/*
         // Si hubiera v4 ahora añadir otro if, para que sea INCREMENTAL.
+        // En develop se suele hacer de la siguiente manera:
+         */
+        db.execSQL("DROP TABLE IF EXISTS " + TABLA_TAREAS);
+        onCreate(db); // Recrear BBDD con una única tabla. Habitual en desarrollo. Primero se borra y luego se crea.
     }
 }
