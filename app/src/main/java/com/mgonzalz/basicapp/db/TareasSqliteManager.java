@@ -29,16 +29,15 @@ public class TareasSqliteManager extends SQLiteOpenHelper {
                 COLUMN_DESCRIPCION + " TEXT)";
         String SELECT_TAREAS = "SELECT * FROM " + TABLA_TAREAS;
 
-    } // Así ya no hace falta lo anterior
+    }
 
-    /*
+
     public static TareasSqliteManager getBdManager(Context context) {
         if (bdManager == null) {
             bdManager = new TareasSqliteManager(context);
         }
         return bdManager;
     } // La primera vez que un objeto lo carga y en las siguientes lo reutiliza.
-    */
 
     // Declarar el constructor con la superclase
     private TareasSqliteManager(Context context) {
