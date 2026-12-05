@@ -98,4 +98,16 @@ public class TareasSqliteManager extends SQLiteOpenHelper {
         cursor.close();
         return tareasList;
     }
+
+    public Tarea getTarea(long id) {
+        Tarea returnTarea = null;
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(TABLA_TAREAS, new String[]{COLUMN_ID, COLUMN_TITULO, COLUMN_DESCRIPCION}, COLUMN_ID + "=?",
+                new String[]{String.valueOf(id)}, null, null, null, null);
+        if (cursor.moveToFirst()){
+            returnTarea = new Tarea(cursor.getLong(0), cursor.getString(1), cursor.getString(2));
+        }
+        cursor.close();
+        return returnTarea;
+    }
 }
