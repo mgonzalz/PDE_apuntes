@@ -16,6 +16,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.mgonzalz.basicapp.activities.AcercaDeActivity;
+import com.mgonzalz.basicapp.activities.DatabaseActivity;
 
 public class MainActivity extends AppCompatActivity {
     // Esta actividad es la que inicialmente se muestra. Viene por defecto.
@@ -81,5 +82,10 @@ public class MainActivity extends AppCompatActivity {
             resultado = numberOne - numberTwo;
         }
         tvResultado.setText(getText(R.string.mensajeResultado) + " " + resultado);
+    }
+
+    public void onBtTareas(View v){
+        Intent i = new Intent(this, DatabaseActivity.class); // Intent EXPLÍCITO
+        startActivity(i);
     }
 }

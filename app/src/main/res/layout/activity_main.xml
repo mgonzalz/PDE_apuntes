@@ -18,11 +18,26 @@
         android:id="@+id/btAcercaDe"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="120dp"
         android:text="@string/btAcercaDe"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintHorizontal_bias="0.107"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.818" />
+
+    <Button
+        android:id="@+id/btTareas"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:onClick="onBtTareas"
+        android:text="Tareas"
+        app:layout_constraintBottom_toBottomOf="@+id/btAcercaDe"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.69"
+        app:layout_constraintStart_toEndOf="@+id/btAcercaDe"
+        app:layout_constraintTop_toTopOf="@+id/btAcercaDe"
+        app:layout_constraintVertical_bias="0.0" />
 
     <EditText
         android:id="@+id/editNumber2"
