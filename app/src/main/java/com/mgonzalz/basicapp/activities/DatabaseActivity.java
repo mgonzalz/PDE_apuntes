@@ -63,6 +63,7 @@ public class DatabaseActivity extends AppCompatActivity {
             }
         };
         lvTareas.setAdapter(adapter);
+        insertarDatosDePrueba();
     }
 
     private void cargarTareas() {
@@ -75,6 +76,15 @@ public class DatabaseActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Tu código
+        cargarTareas();
+    }
+
+    // Podemos crear actividades en la actividad o en la BBDD (en tareassqlitemanager en el onCreate)
+    private void insertarDatosDePrueba() {
+        if (db.getAllTareas().isEmpty()) {
+            db.addTarea(new Tarea(0, "Tarea 1", "Descripción de la tarea 1"));
+            db.addTarea(new Tarea(0, "Tarea 2", "Descripción de la tarea 2"));
+            db.addTarea(new Tarea(0, "Tarea 3", "Descripción de la tarea 3"));
+        }
     }
 }
