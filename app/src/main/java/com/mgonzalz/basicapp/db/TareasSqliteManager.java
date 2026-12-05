@@ -110,4 +110,25 @@ public class TareasSqliteManager extends SQLiteOpenHelper {
         cursor.close();
         return returnTarea;
     }
+
+    public int updateTarea(Tarea tarea) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_TITULO, tarea.getTitulo());
+        values.put(COLUMN_DESCRIPCION, tarea.getDescripcion());
+        return db.update(TABLA_TAREAS, values, COLUMN_ID + "=?", new String[]{String.valueOf(tarea.getId())});
+    }
+
+    /*public void deleteTarea(Tarea tarea) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete(TABLA_TAREAS, COLUMN_ID + "=?", new String[]{String.valueOf(tarea.getId())});
+        db.close();
+    // PARA PASAR LA TAREA, ABAJO SE VE SI SE HACE CON IDENTIFICADOR, OTRA OPCIÓN:
+    }*/
+
+    public void deleteTarea(long id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete(TABLA_TAREAS, COLUMN_ID + "=?", new String[]{String.valueOf(id)});
+        db.close();
+    }
 }
