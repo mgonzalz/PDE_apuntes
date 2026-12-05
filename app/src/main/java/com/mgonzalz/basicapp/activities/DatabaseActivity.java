@@ -24,7 +24,7 @@ import java.util.List;
 public class DatabaseActivity extends AppCompatActivity {
 
     private TareasSqliteManager db;
-    private ArrayAdapter<String> adapter; // Adaptador para lista de listas, nos sive para adaptara los ovjetos de una estructura de datos, en este caso de una lista, a una vista gráfica
+    private ArrayAdapter<Tarea> adapter; // Adaptador para lista de listas, nos sive para adaptara los ovjetos de una estructura de datos, en este caso de una lista, a una vista gráfica
 
 
     @Override
@@ -72,8 +72,9 @@ public class DatabaseActivity extends AppCompatActivity {
         adapter.notifyDataSetChanged(); // repintar y notificaiar al lsitview y mostrarse
     } // Se puede invocar en el onvreate epro cada vez q arranque la activada se activaria oncreate y si teenemos cargar treas, las cargaria en el adpaatafo y s emostrarian pero si nos vmaos a otra actividad, al completar y volver a atrás no se invoca oncreate entonces la tenemos actualizada bdd pero no lista pero resume si pro eso se usa ese:
 
-    private void onResume() {
+    @Override
+    protected void onResume() {
         super.onResume();
-        cargarTareas(); // por si ha sido modificada la lista
+        // Tu código
     }
 }
