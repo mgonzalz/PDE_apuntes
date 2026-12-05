@@ -2,10 +2,14 @@ package com.mgonzalz.basicapp.db;
 
 import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 import com.mgonzalz.basicapp.model.Tarea;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class TareasSqliteManager extends SQLiteOpenHelper {
 
@@ -18,18 +22,23 @@ public class TareasSqliteManager extends SQLiteOpenHelper {
     private static final String COLUMN_TITULO = "titulo";
     private static final String COLUMN_DESCRIPCION = "descripcion";
 
-    private static final String CREATE_TABLE_TAREAS = "CREATE TABLE " + TABLA_TAREAS + " (" +
-            COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
-            COLUMN_TITULO + " TEXT NOT NULL, " +
-            COLUMN_DESCRIPCION + " TEXT)";
+    private interface SQLQueries {
+        String CREATE_TABLE_TAREAS = "CREATE TABLE " + TABLA_TAREAS + " (" +
+                COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COLUMN_TITULO + " TEXT NOT NULL, " +
+                COLUMN_DESCRIPCION + " TEXT)";
+        String SELECT_TAREAS = "SELECT * FROM " + TABLA_TAREAS;
 
+    } // Así ya no hace falta lo anterior
+
+    /*
     public static TareasSqliteManager getBdManager(Context context) {
         if (bdManager == null) {
             bdManager = new TareasSqliteManager(context);
         }
         return bdManager;
     } // La primera vez que un objeto lo carga y en las siguientes lo reutiliza.
-
+    */
 
     // Declarar el constructor con la superclase
     private TareasSqliteManager(Context context) {
@@ -43,7 +52,7 @@ public class TareasSqliteManager extends SQLiteOpenHelper {
     public void onCreate(SQLiteDatabase db) {
         // Crea la base de datos, definir tablas de la BBDD y la relación entre las diferentes tablas, se ejecuta una vez durante el ciclo de vida, al arrancar al prierma vez lo ejecuta.
         // Va a crear la BBDD.
-        db.execSQL(CREATE_TABLE_TAREAS);
+        db.execSQL(SQLQueries.CREATE_TABLE_TAREAS);
 
     }
 
@@ -73,5 +82,20 @@ public class TareasSqliteManager extends SQLiteOpenHelper {
         long id = db.insert(TABLA_TAREAS, null, values);
         tarea.setId((int) id);
         db.close();
+    }
+
+    // recuperar todas las tareas
+    public List<Tarea> getAllTareas(){
+        List<Tarea> tareasList = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery(SQLQueries.SELECT_TAREAS, null);
+        if (cursor.moveToFirst()) {
+            do {
+                Tarea tarea = new Tarea(cursor.getLong(0), cursor.getString(1), cursor.getString(2));
+                tareasList.add(tarea);
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return tareasList;
     }
 }
