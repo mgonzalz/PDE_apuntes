@@ -1,13 +1,13 @@
 package com.mgonzalz.basicapp.model;
 
 public class Tarea {
-    private int id;
+    private long id;
     private String titulo;
     private String descripcion;
 
     public Tarea() {} // Permite crear un objeto sin parámetros.
 
-    public Tarea(int id, String titulo, String descripcion) { // Constructor con parámetros
+    public Tarea(long id, String titulo, String descripcion) { // Constructor con parámetros
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -21,11 +21,11 @@ public class Tarea {
         this.descripcion = descripcion;
     }
 
-    public int getId() {
+    public long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(long id) {
         this.id = id;
     }
 

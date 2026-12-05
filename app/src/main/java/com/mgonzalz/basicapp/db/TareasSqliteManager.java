@@ -1,8 +1,11 @@
 package com.mgonzalz.basicapp.db;
 
+import android.content.ContentValues;
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+
+import com.mgonzalz.basicapp.model.Tarea;
 
 public class TareasSqliteManager extends SQLiteOpenHelper {
 
@@ -60,5 +63,15 @@ public class TareasSqliteManager extends SQLiteOpenHelper {
          */
         db.execSQL("DROP TABLE IF EXISTS " + TABLA_TAREAS);
         onCreate(db); // Recrear BBDD con una única tabla. Habitual en desarrollo. Primero se borra y luego se crea.
+    }
+
+    public void addTarea(Tarea tarea) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues(); // crea un objeto que funciona como un contenedor de pares clave-valro. clave Clave: nombre de la columna de la base de datos; Valor: información que queremos guardar en esa columna.
+        values.put(COLUMN_TITULO, tarea.getTitulo());
+        values.put(COLUMN_DESCRIPCION, tarea.getDescripcion());
+        long id = db.insert(TABLA_TAREAS, null, values);
+        tarea.setId((int) id);
+        db.close();
     }
 }
