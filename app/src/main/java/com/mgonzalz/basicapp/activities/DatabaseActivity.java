@@ -76,7 +76,7 @@ public class DatabaseActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        cargarTareas();
+        cargarTareas(); // aqui la actividad pide los datos, pero leugo se hará reactivo y eso es que la bbdd avisa a la vista ---> en otro omento
     }
 
     // Podemos crear actividades en la actividad o en la BBDD (en tareassqlitemanager en el onCreate)
