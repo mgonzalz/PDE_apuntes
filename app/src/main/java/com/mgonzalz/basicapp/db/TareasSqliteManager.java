@@ -1,0 +1,64 @@
+package com.mgonzalz.basicapp.db;
+
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+public class TareasSqliteManager extends SQLiteOpenHelper {
+
+    private static TareasSqliteManager bdManager; // Singleton para acceder a la BBDD desde cualquier parte de la app.
+    private static final String DB_NAME = "tareas.db";
+    private static final int DB_VERSION = 1;
+    private static final String TABLA_TAREAS = "tareas";
+
+    private static final String COLUMN_ID = "id";
+    private static final String COLUMN_TITULO = "titulo";
+    private static final String COLUMN_DESCRIPCION = "descripcion";
+
+    private static final String CREATE_TABLE_TAREAS = "CREATE TABLE " + TABLA_TAREAS + " (" +
+            COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            COLUMN_TITULO + " TEXT NOT NULL, " +
+            COLUMN_DESCRIPCION + " TEXT)";
+
+    public static TareasSqliteManager getBdManager(Context context) {
+        if (bdManager == null) {
+            bdManager = new TareasSqliteManager(context);
+        }
+        return bdManager;
+    } // La primera vez que un objeto lo carga y en las siguientes lo reutiliza.
+
+
+    // Declarar el constructor con la superclase
+    private TareasSqliteManager(Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+    } // Le damos los datos a la superclase para que pueda crear la BBDD. pRIMERO mira si existe, sino hace onCreate, en caso de que existe hace onUpgrade y compara con la versión que pasamos
+    // en caso de que no haya que hacer ninguna de esas, no hace nada más.
+
+
+    //Clase abstracta que declara métodos abstractos, hay que darle a Import Methods para cargarlos sobre la línea de arriba.
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        // Crea la base de datos, definir tablas de la BBDD y la relación entre las diferentes tablas, se ejecuta una vez durante el ciclo de vida, al arrancar al prierma vez lo ejecuta.
+        // Va a crear la BBDD.
+        db.execSQL(CREATE_TABLE_TAREAS);
+
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        // Cuando cambiamso de versión de BBDD, modificar la base de datos sin borrar los datos.
+        // Actualizar la BBDD cuando la versión es menor. Se comprueba la versión actual con las que necesitan actualización.
+        // oldVersion la que se tiene en local, y new con la que trabaja la app
+        /* if (oldVersion < 2) {
+            // Actualizaciones de forma incremental. Aquí se pone como se actualiza
+        }
+        if (oldVersion < 3) {
+
+        }/*
+        // Si hubiera v4 ahora añadir otro if, para que sea INCREMENTAL.
+        // En develop se suele hacer de la siguiente manera:
+         */
+        db.execSQL("DROP TABLE IF EXISTS " + TABLA_TAREAS);
+        onCreate(db); // Recrear BBDD con una única tabla. Habitual en desarrollo. Primero se borra y luego se crea.
+    }
+}
